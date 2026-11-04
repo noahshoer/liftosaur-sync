@@ -4,6 +4,8 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+      ignore:
+        - dependency-name: "rustyfit"
     open-pull-requests-limit: 5
     labels:
       - "dependencies"

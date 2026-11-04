@@ -1,0 +1,11 @@
+{
+  "name": "liftosaur-sync-scripts",
+  "private": true,
+  "description": "Scripts that check liftosaur and Garmin exercise coverage. Run with pnpm exec tsx <script>.",
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "smol-toml": "^1.9.1",
+    "tsx": "4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

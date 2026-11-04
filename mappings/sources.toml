@@ -1,0 +1,11 @@
+# Upstream sources the exercise checks read. CI checks these out read-only.
+
+[liftosaur]
+# Public upstream. Its exercises come from src/models/exercise.ts, and the export records the commit it read.
+repo = "https://github.com/astashov/liftosaur"
+ref = "master"
+
+[garmin]
+# FIT SDK types, pinned to the release tag 21.218.0.
+repo = "https://github.com/garmin/fit-javascript-sdk"
+ref = "992cfad3b8f99537765d552a75b5e760e442e7f2"

@@ -30,3 +30,6 @@ fuzz/target/
 fuzz/corpus/
 fuzz/artifacts/
 fuzz/coverage/
+
+# Dependencies of the exercise scripts (installed with pnpm --dir scripts install)
+scripts/node_modules/

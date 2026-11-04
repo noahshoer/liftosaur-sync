@@ -1,0 +1,71 @@
+name: Exercise coverage
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+  schedule:
+    # Weekly, so upstream exercise changes are noticed even when this repo is quiet.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    name: Liftosaur and Garmin exercise coverage
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install script dependencies
+        run: pnpm --dir scripts install --frozen-lockfile
+
+      - name: Read pinned sources
+        id: sources
+        run: pnpm --dir scripts exec tsx print-sources.ts >> "$GITHUB_OUTPUT"
+
+      # Read-only checkouts. Nothing from upstream is installed or executed: the export parses the source.
+      - name: Checkout liftosaur
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ steps.sources.outputs.liftosaur_repo }}
+          ref: ${{ steps.sources.outputs.liftosaur_ref }}
+          path: liftosaur
+          persist-credentials: false
+
+      - name: Checkout Garmin FIT SDK
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ steps.sources.outputs.garmin_repo }}
+          ref: ${{ steps.sources.outputs.garmin_ref }}
+          path: garmin-sdk
+          persist-credentials: false
+
+      - name: Export liftosaur's base exercises and equipment
+        run: pnpm --dir scripts exec tsx export-liftosaur-exercises.ts "$GITHUB_WORKSPACE/liftosaur" "$RUNNER_TEMP/liftosaur-exercises.json"
+
+      - name: Committed export is current
+        run: pnpm --dir scripts exec tsx check-export-fresh.ts "$GITHUB_WORKSPACE/mappings/liftosaur-exercises.json" "$RUNNER_TEMP/liftosaur-exercises.json"
+
+      - name: Check Liftosaur and Garmin coverage
+        run: |
+          pnpm --dir scripts exec tsx garmin-exercises.ts --check \
+            --types garmin-sdk/src/types/types.d.ts \
+            --mapping mappings/exercises.toml \
+            --export "$RUNNER_TEMP/liftosaur-exercises.json" \
+            --backlog mappings/garmin-backlog.txt

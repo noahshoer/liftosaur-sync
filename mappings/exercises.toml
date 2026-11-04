@@ -1,0 +1,327 @@
+# Liftosaur exercise -> Garmin FIT exercise.
+#
+# Every Liftosaur base exercise in mappings/liftosaur-exercises.json (written by
+# scripts/export-liftosaur-exercises.ts) is in exactly one tier:
+#
+#   [exact]        same movement and default equipment as the Garmin exercise
+#   [approximate]  closest Garmin exercise; different equipment, variation or muscle focus
+#   [unknown]      no reasonable Garmin match; sent as UNKNOWN_CATEGORY and listed in reports
+#   TODO: Custom exercises
+#
+# Equipment overrides use the key "Name, Equipment" (the equipment name from the export) and go in
+# exact or approximate. A lookup with equipment tries that key first and falls back to the base name.
+#
+# `category` and `exercise` are SCREAMING_CASE FIT names. Leave out `exercise` when only the category fits.
+#
+# Check: pnpm --dir scripts exec tsx garmin-exercises.ts --check
+
+[exact]
+"Ab Wheel" = { category = "CORE", exercise = "KNEELING_AB_WHEEL" }
+"Arnold Press" = { category = "SHOULDER_PRESS", exercise = "ARNOLD_PRESS" }
+"Ball Slams" = { category = "PLYO", exercise = "MEDICINE_BALL_SLAM" }
+"Bench Press Close Grip" = { category = "BENCH_PRESS", exercise = "CLOSE_GRIP_BARBELL_BENCH_PRESS" }
+"Bench Press Wide Grip" = { category = "BENCH_PRESS", exercise = "WIDE_GRIP_BARBELL_BENCH_PRESS" }
+"Bench Press" = { category = "BENCH_PRESS", exercise = "BARBELL_BENCH_PRESS" }
+"Bench Press, Dumbbell" = { category = "BENCH_PRESS", exercise = "DUMBBELL_BENCH_PRESS" }
+"Bench Press, Smith Machine" = { category = "BENCH_PRESS", exercise = "SMITH_MACHINE_BENCH_PRESS" }
+"Bent Over One Arm Row" = { category = "ROW", exercise = "ONE_ARM_BENT_OVER_ROW" }
+"Bent Over Row" = { category = "ROW", exercise = "BENT_OVER_ROW_WITH_BARBELL" }
+"Bicep Curl" = { category = "CURL", exercise = "DUMBBELL_BICEPS_CURL" }
+"Bicep Curl, Barbell" = { category = "CURL", exercise = "BARBELL_BICEPS_CURL" }
+"Bicep Curl, Cable" = { category = "CURL", exercise = "CABLE_BICEPS_CURL" }
+"Bicep Curl, EZ Bar" = { category = "CURL", exercise = "CLOSE_GRIP_EZ_BAR_BICEPS_CURL" }
+"Bicep Curl, Kettlebell" = { category = "CURL", exercise = "KETTLEBELL_BICEPS_CURL" }
+"Bicycle Crunch" = { category = "CRUNCH", exercise = "BICYCLE_CRUNCH" }
+"Box Jump" = { category = "PLYO", exercise = "BOX_JUMP" }
+"Box Squat" = { category = "SQUAT", exercise = "BARBELL_BOX_SQUAT" }
+"Bulgarian Split Squat" = { category = "LUNGE", exercise = "DUMBBELL_BULGARIAN_SPLIT_SQUAT" }
+"Bulgarian Split Squat, Barbell" = { category = "LUNGE", exercise = "BARBELL_BULGARIAN_SPLIT_SQUAT" }
+"Burpee" = { category = "TOTAL_BODY", exercise = "BURPEE" }
+"Burpee, Barbell" = { category = "TOTAL_BODY", exercise = "BARBELL_BURPEE" }
+"Cable Crossover" = { category = "FLYE", exercise = "CABLE_CROSSOVER" }
+"Cable Crunch" = { category = "CRUNCH", exercise = "CABLE_CRUNCH" }
+"Cable Kickback" = { category = "TRICEPS_EXTENSION", exercise = "CABLE_KICKBACK" }
+"Cable Pull Through" = { category = "CHOP", exercise = "CABLE_PULL_THROUGH" }
+"Chest Fly" = { category = "FLYE", exercise = "DUMBBELL_FLYE" }
+"Chest Press" = { category = "BENCH_PRESS", exercise = "DUMBBELL_BENCH_PRESS" }
+"Chest Press, Kettlebell" = { category = "BENCH_PRESS", exercise = "KETTLEBELL_CHEST_PRESS" }
+"Chest-Supported Row" = { category = "ROW", exercise = "CHEST_SUPPORTED_DUMBBELL_ROW" }
+"Chin Up" = { category = "PULL_UP", exercise = "CHIN_UP" }
+"Clean and Jerk" = { category = "OLYMPIC_LIFT", exercise = "CLEAN_AND_JERK" }
+"Clean" = { category = "OLYMPIC_LIFT", exercise = "CLEAN" }
+"Clean, Dumbbell" = { category = "OLYMPIC_LIFT", exercise = "DUMBBELL_CLEAN" }
+"Clean, Medicine Ball" = { category = "OLYMPIC_LIFT", exercise = "MEDICINE_BALL_CLEAN" }
+"Concentration Curl" = { category = "CURL", exercise = "ONE_ARM_CONCENTRATION_CURL" }
+"Crunch" = { category = "CRUNCH", exercise = "CRUNCH" }
+"Cycling" = { category = "INDOOR_BIKE", exercise = "STATIONARY_BIKE" }
+"Dead Bug" = { category = "HIP_STABILITY", exercise = "DEAD_BUG" }
+"Deadlift High Pull" = { category = "OLYMPIC_LIFT", exercise = "BARBELL_HIGH_PULL" }
+"Deadlift" = { category = "DEADLIFT", exercise = "BARBELL_DEADLIFT" }
+"Deadlift, Dumbbell" = { category = "DEADLIFT", exercise = "DUMBBELL_DEADLIFT" }
+"Deadlift, Kettlebell" = { category = "DEADLIFT", exercise = "KETTLEBELL_DEADLIFT" }
+"Decline Bench Press, Dumbbell" = { category = "BENCH_PRESS", exercise = "DECLINE_DUMBBELL_BENCH_PRESS" }
+"Diamond Push Up" = { category = "PUSH_UP", exercise = "DIAMOND_PUSH_UP" }
+"Elliptical Machine" = { category = "ELLIPTICAL", exercise = "ELLIPTICAL" }
+"Face Pull" = { category = "ROW", exercise = "FACE_PULL" }
+"Flat Leg Raise" = { category = "LEG_RAISE", exercise = "LYING_STRAIGHT_LEG_RAISE" }
+"Front Raise" = { category = "LATERAL_RAISE", exercise = "FRONT_RAISE" }
+"Front Raise, Cable" = { category = "LATERAL_RAISE", exercise = "CABLE_FRONT_RAISE" }
+"Front Squat" = { category = "SQUAT", exercise = "BARBELL_FRONT_SQUAT" }
+"Front Squat, Dumbbell" = { category = "SQUAT", exercise = "DUMBBELL_FRONT_SQUAT" }
+"Glute Bridge" = { category = "BANDED_EXERCISES", exercise = "GLUTE_BRIDGE" }
+"Glute Bridge March" = { category = "HIP_RAISE", exercise = "MARCHING_HIP_RAISE" }
+"Goblet Squat" = { category = "SQUAT", exercise = "GOBLET_SQUAT" }
+"Good Morning" = { category = "LEG_CURL", exercise = "GOOD_MORNING" }
+"Good Morning, Band" = { category = "LEG_CURL", exercise = "BAND_GOOD_MORNING" }
+"Hack Squat" = { category = "SQUAT", exercise = "BARBELL_HACK_SQUAT" }
+"Hammer Curl" = { category = "CURL", exercise = "DUMBBELL_HAMMER_CURL" }
+"Hammer Curl, Cable" = { category = "CURL", exercise = "CABLE_HAMMER_CURL" }
+"Handstand Push Up" = { category = "PUSH_UP", exercise = "HANDSTAND_PUSH_UP" }
+"Hang Snatch, Dumbbell" = { category = "OLYMPIC_LIFT", exercise = "DUMBBELL_HANG_SNATCH" }
+"Hanging Knee Raise" = { category = "LEG_RAISE", exercise = "HANGING_KNEE_RAISE" }
+"Hanging Leg Raise" = { category = "LEG_RAISE", exercise = "HANGING_LEG_RAISE" }
+"Hip Thrust" = { category = "HIP_RAISE", exercise = "BARBELL_HIP_THRUST_WITH_BENCH" }
+"Incline Bench Press" = { category = "BENCH_PRESS", exercise = "INCLINE_BARBELL_BENCH_PRESS" }
+"Incline Bench Press, Dumbbell" = { category = "BENCH_PRESS", exercise = "INCLINE_DUMBBELL_BENCH_PRESS" }
+"Incline Bench Press, Smith Machine" = { category = "BENCH_PRESS", exercise = "INCLINE_SMITH_MACHINE_BENCH_PRESS" }
+"Incline Chest Fly" = { category = "FLYE", exercise = "INCLINE_DUMBBELL_FLYE" }
+"Incline Chest Press" = { category = "BENCH_PRESS", exercise = "INCLINE_DUMBBELL_BENCH_PRESS" }
+"Incline Curl" = { category = "CURL", exercise = "INCLINE_DUMBBELL_BICEPS_CURL" }
+"Incline Push Up" = { category = "PUSH_UP", exercise = "INCLINE_PUSH_UP" }
+"Inverted Row" = { category = "ROW", exercise = "INVERTED_ROW" }
+"Jump Rope" = { category = "CARDIO", exercise = "JUMP_ROPE" }
+"Jump Squat" = { category = "PLYO", exercise = "JUMP_SQUAT" }
+"Jump Squat, Barbell" = { category = "PLYO", exercise = "BARBELL_JUMP_SQUAT" }
+"Jump Squat, Bodyweight" = { category = "PLYO", exercise = "BODY_WEIGHT_JUMP_SQUAT" }
+"Jump Squat, Dumbbell" = { category = "PLYO", exercise = "DUMBBELL_JUMP_SQUAT" }
+"Jumping Jack" = { category = "CARDIO", exercise = "JUMPING_JACKS" }
+"Kettlebell Swing" = { category = "HIP_RAISE", exercise = "KETTLEBELL_SWING" }
+"Kettlebell Turkish Get Up" = { category = "CORE", exercise = "TURKISH_GET_UP" }
+"Kipping Pull Up" = { category = "PULL_UP", exercise = "KIPPING_PULL_UP" }
+"Knees to Elbows" = { category = "CRUNCH", exercise = "KNEES_TO_ELBOW" }
+"Lat Pulldown" = { category = "PULL_UP", exercise = "LAT_PULLDOWN" }
+"Lateral Raise" = { category = "LATERAL_RAISE", exercise = "DUMBBELL_LATERAL_RAISE" }
+"Leg Curl" = { category = "LEG_CURL", exercise = "LEG_CURL" }
+"Leg Press" = { category = "SQUAT", exercise = "LEG_PRESS" }
+"Lunge" = { category = "LUNGE", exercise = "LUNGE" }
+"Lunge, Barbell" = { category = "LUNGE", exercise = "BARBELL_LUNGE" }
+"Lunge, Dumbbell" = { category = "LUNGE", exercise = "DUMBBELL_LUNGE" }
+"Mountain Climber" = { category = "PLANK", exercise = "MOUNTAIN_CLIMBER" }
+"Mountain Climber, Medicine Ball" = { category = "PLANK", exercise = "MEDICINE_BALL_MOUNTAIN_CLIMBER" }
+"Overhead Press" = { category = "SHOULDER_PRESS", exercise = "OVERHEAD_BARBELL_PRESS" }
+"Overhead Press, Dumbbell" = { category = "SHOULDER_PRESS", exercise = "DUMBBELL_SHOULDER_PRESS" }
+"Overhead Press, Smith Machine" = { category = "SHOULDER_PRESS", exercise = "SMITH_MACHINE_OVERHEAD_PRESS" }
+"Overhead Squat" = { category = "SQUAT", exercise = "OVERHEAD_BARBELL_SQUAT" }
+"Overhead Squat, Dumbbell" = { category = "SQUAT", exercise = "OVERHEAD_DUMBBELL_SQUAT" }
+"Pendlay Row" = { category = "ROW", exercise = "BARBELL_ROW" }
+"Pike Push Up" = { category = "PUSH_UP", exercise = "PIKE_PUSH_UP" }
+"Pistol Squat" = { category = "SQUAT", exercise = "PISTOL_SQUAT" }
+"Plank" = { category = "PLANK", exercise = "PLANK" }
+"Power Clean" = { category = "OLYMPIC_LIFT", exercise = "BARBELL_POWER_CLEAN" }
+"Power Snatch" = { category = "OLYMPIC_LIFT", exercise = "BARBELL_POWER_SNATCH" }
+"Preacher Curl" = { category = "CURL", exercise = "ONE_ARM_PREACHER_CURL" }
+"Preacher Curl, EZ Bar" = { category = "CURL", exercise = "EZ_BAR_PREACHER_CURL" }
+"Pull Up" = { category = "PULL_UP", exercise = "PULL_UP" }
+"Pull Up, Band" = { category = "PULL_UP", exercise = "BANDED_PULL_UPS" }
+"Pullover, EZ Bar" = { category = "PULL_UP", exercise = "EZ_BAR_PULLOVER" }
+"Push Press" = { category = "SHOULDER_PRESS", exercise = "BARBELL_PUSH_PRESS" }
+"Push Press, Dumbbell" = { category = "SHOULDER_PRESS", exercise = "DUMBBELL_PUSH_PRESS" }
+"Push Up" = { category = "PUSH_UP", exercise = "PUSH_UP" }
+"Push Up, Medicine Ball" = { category = "PUSH_UP", exercise = "MEDICINE_BALL_PUSH_UP" }
+"Renegade Row" = { category = "ROW", exercise = "RENEGADE_ROW" }
+"Reverse Crunch" = { category = "CRUNCH", exercise = "REVERSE_CRUNCH" }
+"Reverse Curl, EZ Bar" = { category = "CURL", exercise = "REVERSE_EZ_BAR_CURL" }
+"Reverse Fly" = { category = "FLYE", exercise = "FACE_DOWN_INCLINE_REVERSE_FLYE" }
+"Reverse Lat Pulldown" = { category = "PULL_UP", exercise = "REVERSE_GRIP_PULLDOWN" }
+"Reverse Lunge" = { category = "LUNGE", exercise = "DUMBBELL_REVERSE_LUNGE" }
+"Reverse Lunge, Barbell" = { category = "LUNGE", exercise = "BARBELL_REVERSE_LUNGE" }
+"Reverse Plank" = { category = "PLANK", exercise = "LYING_REVERSE_PLANK" }
+"Reverse Wrist Curl" = { category = "CURL", exercise = "BARBELL_REVERSE_WRIST_CURL" }
+"Reverse Wrist Curl, Dumbbell" = { category = "CURL", exercise = "DUMBBELL_REVERSE_WRIST_CURL" }
+"Romanian Deadlift" = { category = "DEADLIFT", exercise = "ROMANIAN_DEADLIFT" }
+"Rowing" = { category = "INDOOR_ROW", exercise = "ROWING_MACHINE" }
+"Russian Twist" = { category = "CORE", exercise = "RUSSIAN_TWIST" }
+"Seated Calf Raise" = { category = "CALF_RAISE", exercise = "SEATED_CALF_RAISE" }
+"Seated Front Raise, Cable" = { category = "LATERAL_RAISE", exercise = "CABLE_FRONT_RAISE" }
+"Seated Overhead Press" = { category = "SHOULDER_PRESS", exercise = "SEATED_BARBELL_SHOULDER_PRESS" }
+"Seated Overhead Press, Dumbbell" = { category = "SHOULDER_PRESS", exercise = "SEATED_DUMBBELL_SHOULDER_PRESS" }
+"Seated Overhead Press, Smith Machine" = { category = "SHOULDER_PRESS", exercise = "SMITH_MACHINE_OVERHEAD_PRESS" }
+"Seated Row, Dumbbell" = { category = "ROW", exercise = "SEATED_DUMBBELL_ROW" }
+"Seated Row, Kettlebell" = { category = "ROW", exercise = "KETTLEBELL_ROW" }
+"Seated Wide Grip Row" = { category = "ROW", exercise = "WIDE_GRIP_SEATED_CABLE_ROW" }
+"Shoulder Press" = { category = "SHOULDER_PRESS", exercise = "DUMBBELL_SHOULDER_PRESS" }
+"Shrug" = { category = "SHRUG", exercise = "DUMBBELL_SHRUG" }
+"Shrug, Barbell" = { category = "SHRUG", exercise = "BARBELL_SHRUG" }
+"Side Bend" = { category = "CORE", exercise = "SIDE_BEND" }
+"Side Bend, Cable" = { category = "CORE", exercise = "CABLE_SIDE_BEND" }
+"Side Plank" = { category = "PLANK", exercise = "SIDE_PLANK" }
+"Sit Up" = { category = "SIT_UP", exercise = "SIT_UP" }
+"Sit Up, Kettlebell" = { category = "SIT_UP", exercise = "KETTLEBELL_SIT_UP" }
+"Sit Up, Medicine Ball" = { category = "SIT_UP", exercise = "MEDICINE_BALL_SIT_UP" }
+"Skullcrusher" = { category = "TRICEPS_EXTENSION", exercise = "LYING_EZ_BAR_TRICEPS_EXTENSION" }
+"Skullcrusher, Dumbbell" = { category = "TRICEPS_EXTENSION", exercise = "DUMBBELL_LYING_TRICEPS_EXTENSION" }
+"Snatch" = { category = "OLYMPIC_LIFT", exercise = "DUMBBELL_SNATCH" }
+"Snatch, Barbell" = { category = "OLYMPIC_LIFT", exercise = "BARBELL_SNATCH" }
+"Split Jerk" = { category = "OLYMPIC_LIFT", exercise = "BARBELL_SPLIT_JERK" }
+"Split Squat" = { category = "SQUAT", exercise = "DUMBBELL_SPLIT_SQUAT" }
+"Squat" = { category = "SQUAT", exercise = "BARBELL_BACK_SQUAT" }
+"Squat, Dumbbell" = { category = "SQUAT", exercise = "DUMBBELL_SQUAT" }
+"Squat, Kettlebell" = { category = "SQUAT", exercise = "KETTLEBELL_SQUAT" }
+"Squat, Medicine Ball" = { category = "SQUAT", exercise = "MEDICINE_BALL_SQUAT" }
+"Standing Calf Raise" = { category = "CALF_RAISE", exercise = "STANDING_DUMBBELL_CALF_RAISE" }
+"Standing Calf Raise, Barbell" = { category = "CALF_RAISE", exercise = "STANDING_BARBELL_CALF_RAISE" }
+"Standing Row, Dumbbell" = { category = "ROW", exercise = "DUMBBELL_ROW" }
+"Standing Row, Kettlebell" = { category = "ROW", exercise = "KETTLEBELL_ROW" }
+"Step up" = { category = "SQUAT", exercise = "DUMBBELL_STEP_UP" }
+"Step up, Barbell" = { category = "SQUAT", exercise = "BARBELL_STEP_UP" }
+"Stiff Leg Deadlift" = { category = "DEADLIFT", exercise = "BARBELL_STRAIGHT_LEG_DEADLIFT" }
+"Straight Leg Deadlift" = { category = "DEADLIFT", exercise = "STRAIGHT_LEG_DEADLIFT" }
+"Sumo Deadlift High Pull" = { category = "DEADLIFT", exercise = "SUMO_DEADLIFT_HIGH_PULL" }
+"Sumo Deadlift" = { category = "DEADLIFT", exercise = "SUMO_DEADLIFT" }
+"Sumo Deadlift, Kettlebell" = { category = "DEADLIFT", exercise = "KETTLEBELL_SUMO_DEADLIFT" }
+"T Bar Row" = { category = "ROW", exercise = "T_BAR_ROW" }
+"Thruster" = { category = "SQUAT", exercise = "THRUSTERS" }
+"Toes To Bar" = { category = "CRUNCH", exercise = "TOES_TO_BAR" }
+"Trap Bar Deadlift" = { category = "DEADLIFT", exercise = "TRAP_BAR_DEADLIFT" }
+"Triceps Extension" = { category = "TRICEPS_EXTENSION", exercise = "OVERHEAD_DUMBBELL_TRICEPS_EXTENSION" }
+"Triceps Pushdown" = { category = "TRICEPS_EXTENSION", exercise = "TRICEPS_PRESSDOWN" }
+"Upright Row" = { category = "SHRUG", exercise = "DUMBBELL_UPRIGHT_ROW" }
+"Upright Row, Barbell" = { category = "SHRUG", exercise = "BARBELL_UPRIGHT_ROW" }
+"V Up" = { category = "SIT_UP", exercise = "V_UP" }
+"V Up, Medicine Ball" = { category = "SIT_UP", exercise = "MEDICINE_BALL_V_UP" }
+"Wall Push Up" = { category = "PUSH_UP", exercise = "WALL_PUSH_UP" }
+"Wide Pull Up" = { category = "PULL_UP", exercise = "WIDE_GRIP_PULL_UP" }
+"Wrist Curl" = { category = "CURL", exercise = "BARBELL_WRIST_CURL" }
+"Zercher Squat" = { category = "SQUAT", exercise = "ZERCHER_SQUAT" }
+
+[approximate]
+"Archer Pull Up" = { category = "PULL_UP", exercise = "PULL_UP" }
+"Assisted Squat" = { category = "SQUAT", exercise = "SQUAT" }
+"Back Extension" = { category = "HYPEREXTENSION", exercise = "STATIC_BACK_EXTENSION" }
+"Battle Ropes" = { category = "BATTLE_ROPE", exercise = "ALTERNATING_WAVE" }
+"Behind The Neck Press" = { category = "SHOULDER_PRESS", exercise = "BARBELL_SHOULDER_PRESS" }
+"Bench Dip" = { category = "TRICEPS_EXTENSION", exercise = "BENCH_DIP" }
+"Cable Twist" = { category = "CHOP", exercise = "CABLE_ROTATIONAL_LIFT" }
+"Calf Press on Leg Press" = { category = "CALF_RAISE" }
+"Calf Press on Seated Leg Press" = { category = "CALF_RAISE", exercise = "WEIGHTED_SEATED_CALF_RAISE" }
+"Chest Dip" = { category = "TRICEPS_EXTENSION", exercise = "BODY_WEIGHT_DIP" }
+"Copenhagen Plank" = { category = "PLANK", exercise = "SINGLE_LEG_ELEVATED_FEET_PLANK" }
+"Cross Body Crunch" = { category = "CRUNCH", exercise = "ELBOW_TO_KNEE_CRUNCH" }
+"Decline Bench Press" = { category = "BENCH_PRESS", exercise = "DECLINE_DUMBBELL_BENCH_PRESS" }
+"Decline Crunch" = { category = "CRUNCH" }
+"Deficit Deadlift" = { category = "DEADLIFT", exercise = "BARBELL_DEADLIFT" }
+"Flat Knee Raise" = { category = "LEG_RAISE" }
+"Glute Kickback" = { category = "BANDED_EXERCISES", exercise = "DONKEY_KICK" }
+"Hang Clean" = { category = "OLYMPIC_LIFT", exercise = "BARBELL_HANG_POWER_CLEAN" }
+"Hang Snatch" = { category = "OLYMPIC_LIFT", exercise = "BARBELL_HANG_POWER_SNATCH" }
+"High Row" = { category = "ROW", exercise = "SEATED_CABLE_ROW" }
+"Hip Abductor" = { category = "HIP_STABILITY", exercise = "STANDING_HIP_ABDUCTION" }
+"Hip Adductor" = { category = "HIP_STABILITY", exercise = "STANDING_ADDUCTION" }
+"Hollow Body Hold" = { category = "CRUNCH", exercise = "HOLLOW_ROCK" }
+"Incline Bench Press Wide Grip" = { category = "BENCH_PRESS", exercise = "INCLINE_BARBELL_BENCH_PRESS" }
+"Incline Row" = { category = "ROW", exercise = "CHEST_SUPPORTED_DUMBBELL_ROW" }
+"Iso-Lateral Chest Press" = { category = "BENCH_PRESS", exercise = "SINGLE_ARM_DUMBBELL_BENCH_PRESS" }
+"Iso-Lateral Row" = { category = "ROW", exercise = "SINGLE_ARM_CABLE_ROW" }
+"Jackknife Sit Up" = { category = "SIT_UP", exercise = "SIT_UP" }
+"Knee Push Up" = { category = "PUSH_UP", exercise = "KNEELING_PUSH_UP" }
+"Knee Raise" = { category = "LEG_RAISE", exercise = "HANGING_KNEE_RAISE" }
+"Kneeling Pulldown" = { category = "PULL_UP", exercise = "KNEELING_LAT_PULLDOWN" }
+"Kneeling Ring Ab Rollout" = { category = "CORE", exercise = "KNEELING_AB_WHEEL" }
+"Lateral Box Jump" = { category = "PLYO", exercise = "BOX_JUMP" }
+"Leg Extension" = { category = "BANDED_EXERCISES", exercise = "LEG_EXTENSION" }
+"Legs Up Bench Press" = { category = "BENCH_PRESS", exercise = "BARBELL_BENCH_PRESS" }
+"Lying Bicep Curl" = { category = "CURL", exercise = "DUMBBELL_BICEPS_CURL" }
+"Lying Leg Curl" = { category = "LEG_CURL", exercise = "LEG_CURL" }
+"Muscle Up" = { category = "LATERAL_RAISE", exercise = "BAR_MUSCLE_UP" }
+"Negative Dip" = { category = "TRICEPS_EXTENSION", exercise = "BODY_WEIGHT_DIP" }
+"Negative Pull Up" = { category = "PULL_UP", exercise = "PULL_UP" }
+"Nordic Curl" = { category = "LEG_CURL", exercise = "LEG_CURL" }
+"Oblique Crunch" = { category = "CRUNCH", exercise = "STANDING_SIDE_CRUNCH" }
+"Pallof Press" = { category = "CHOP", exercise = "STANDING_STABILITY_REVERSE_CHOP" }
+"Pec Deck" = { category = "FLYE", exercise = "CABLE_CROSSOVER" }
+"Press Under" = { category = "SHOULDER_PRESS", exercise = "BARBELL_SHOULDER_PRESS" }
+"Pullover" = { category = "PULL_UP", exercise = "STANDING_CABLE_PULLOVER" }
+"Reverse Curl" = { category = "CURL", exercise = "SEATED_REVERSE_DUMBBELL_CURL" }
+"Reverse Grip Concentration Curl" = { category = "CURL", exercise = "REVERSE_GRIP_BARBELL_BICEPS_CURL" }
+"Reverse Hyperextension" = { category = "HYPEREXTENSION", exercise = "BENT_KNEE_REVERSE_HYPEREXTENSION" }
+"Ring Ab Rollout" = { category = "CORE", exercise = "KNEELING_AB_WHEEL" }
+"Ring Dip" = { category = "TRICEPS_EXTENSION", exercise = "SUSPENDED_DIP" }
+"Ring Row" = { category = "ROW", exercise = "RING_ROW" }
+"Safety Squat Bar Squat" = { category = "SQUAT", exercise = "BARBELL_BACK_SQUAT" }
+"Scapular Pull Up" = { category = "PULL_UP", exercise = "PULL_UP" }
+"Seated Front Raise" = { category = "LATERAL_RAISE", exercise = "FRONT_RAISE" }
+"Seated Leg Curl" = { category = "LEG_CURL", exercise = "LEG_CURL" }
+"Seated Leg Press" = { category = "SQUAT", exercise = "LEG_PRESS" }
+"Seated Palms Up Wrist Curl" = { category = "CURL", exercise = "DUMBBELL_WRIST_CURL" }
+"Seated Row" = { category = "ROW", exercise = "SEATED_CABLE_ROW" }
+"Shoulder Press Parallel Grip" = { category = "SHOULDER_PRESS", exercise = "DUMBBELL_SHOULDER_PRESS" }
+"Shrimp Squat" = { category = "SQUAT", exercise = "ONE_LEGGED_SQUAT" }
+"Side Crunch" = { category = "CRUNCH", exercise = "STANDING_SIDE_CRUNCH" }
+"Side Hip Abductor" = { category = "HIP_STABILITY", exercise = "SIDE_LYING_LEG_RAISE" }
+"Side Lying Clam" = { category = "HIP_RAISE", exercise = "CLAMS" }
+"Single Leg Bridge" = { category = "HIP_RAISE", exercise = "SINGLE_LEG_HIP_RAISE" }
+"Single Leg Calf Raise" = { category = "CALF_RAISE", exercise = "SINGLE_LEG_STANDING_CALF_RAISE" }
+"Single Leg Deadlift" = { category = "DEADLIFT", exercise = "SINGLE_LEG_ROMANIAN_DEADLIFT_WITH_DUMBBELL" }
+"Single Leg Glute Bridge Bent Knee" = { category = "HIP_RAISE", exercise = "SINGLE_LEG_HIP_RAISE" }
+"Single Leg Glute Bridge On Bench" = { category = "HIP_RAISE", exercise = "SINGLE_LEG_HIP_RAISE_WITH_FOOT_ON_BENCH" }
+"Single Leg Glute Bridge Straight Leg" = { category = "HIP_RAISE", exercise = "SINGLE_LEG_HIP_RAISE" }
+"Single Leg Hip Thrust" = { category = "HIP_RAISE", exercise = "SINGLE_LEG_HIP_RAISE" }
+"Sissy Squat" = { category = "SQUAT" }
+"Sling Shot Bench Press" = { category = "BENCH_PRESS", exercise = "BARBELL_BENCH_PRESS" }
+"Snatch Pull" = { category = "OLYMPIC_LIFT", exercise = "BARBELL_HANG_PULL" }
+"Standing Row Close Grip" = { category = "ROW", exercise = "CABLE_ROW_STANDING" }
+"Standing Row Rear Delt With Rope" = { category = "ROW", exercise = "FACE_PULL" }
+"Standing Row Rear Delt, Horizontal, With Rope" = { category = "ROW", exercise = "FACE_PULL" }
+"Standing Row V-Bar" = { category = "ROW", exercise = "V_GRIP_CABLE_ROW" }
+"Standing Row" = { category = "ROW", exercise = "CABLE_ROW_STANDING" }
+"Superman" = { category = "HYPEREXTENSION", exercise = "SUPERMAN_FROM_FLOOR" }
+"Torso Rotation" = { category = "CHOP", exercise = "STANDING_ROTATIONAL_CHOP" }
+"Triceps Dip" = { category = "TRICEPS_EXTENSION", exercise = "BODY_WEIGHT_DIP" }
+"Wide Row" = { category = "ROW", exercise = "ROW" }
+
+[unknown]
+names = [
+  "Around The World",
+  "Arch Hang",
+  "Crow Pose",
+  "Dead Hang",
+  "Dragon Flag",
+  "Front Lever Row",
+  "Handstand",
+  "High Knee Skips",
+  "Pseudo Planche Push Up",
+  "Shoulder Pass Through",
+  "Skin the Cat",
+  "Squat Row",
+  "Support Hold",
+  "Tuck Front Lever Row",
+  "Vertical Row",
+  "Wall Handstand",
+  "Wrist Roller",
+]
+
+# Garmin names that are not mapped. Every rule has a reason. A new Garmin name that matches none
+# of these fails the check until it is mapped or ignored.
+[garmin.ignore_categories]
+BIKE = "cycling is a cardio activity, not a strength exercise"
+BIKE_OUTDOOR = "cycling is a cardio activity, not a strength exercise"
+CARDIO = "cardio drills; only jump rope and jumping jacks are mapped"
+CARRY = "carries are not a Liftosaur exercise"
+FLOOR_CLIMB = "floor climb is not a Liftosaur exercise"
+HIP_SWING = "not a Liftosaur exercise"
+LADDER = "ladder drills are not a Liftosaur exercise"
+MOVE = "mobility and rehab"
+POSE = "yoga and stretching poses"
+RUN = "running is a cardio activity, not a strength exercise"
+RUN_INDOOR = "running is a cardio activity, not a strength exercise"
+SANDBAG = "sandbag equipment is not a Liftosaur equipment type"
+SHOULDER_STABILITY = "rehab movements"
+SLED = "sled work is not a Liftosaur exercise"
+SLEDGE_HAMMER = "sledgehammer equipment is not a Liftosaur equipment type"
+STAIR_STEPPER = "stair stepper is not a Liftosaur exercise"
+SUSPENSION = "TRX-specific; the bodyweight equivalents are mapped in their own categories"
+TIRE = "tire flips are not a Liftosaur exercise"
+WARM_UP = "warm-up and stretching drills"
+
+[garmin.ignore_patterns]
+"*WHEELCHAIR*" = "wheelchair-specific movement"

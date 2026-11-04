@@ -132,9 +132,9 @@ Wall Sit / 2x1 0kg 60s, 1x1 0kg 52s
 | Option | Default | Notes |
 |---|---|---|
 | `liftosaur_api_key` | — | secret |
-| `intervals_athlete_id` | — | |
+| `intervals_athlete_id` | — | secret |
 | `intervals_api_key` | — | secret |
-| `strava_client_id` | — | |
+| `strava_client_id` | — | secret |
 | `strava_client_secret` | — | secret |
 | `poll_interval_seconds` | 150 | |
 | `sync_after` | — | ISO date. Nothing earlier is ever uploaded |
@@ -152,7 +152,7 @@ Wall Sit / 2x1 0kg 60s, 1x1 0kg 52s
 - **Contents:**
   - Strava tokens. The refresh token rotates and is persisted on every refresh.
   - For each Intervals.icu activity: status (`uploaded` / `pending` / `notified` / `failed` / `skipped`), matched Liftosaur workout ID, Strava activity ID, whether the Intervals.icu description was written, first-seen time, last error.
-- **Pruning:** entries older than 60 days are removed. `sync_after` stops pruned activities from being picked up again.
+- **Pruning:** entries older than 30 days are removed. `sync_after` stops pruned activities from being picked up again.
 
 ## Error handling
 

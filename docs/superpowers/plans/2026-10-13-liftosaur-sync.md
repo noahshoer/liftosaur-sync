@@ -32,7 +32,7 @@
 - The Strava description is never set. On Intervals.icu, only the description of matched strength activities changes, and only between the `[liftosaur-sync]` and `[/liftosaur-sync]` lines.
 - Option defaults: poll 150 s, notify after 30 min, give up after 180 min, `include_warmups` true, `dry_run` **true**.
 - Matching: starts within 30 min **and**, when both durations are known, overlap ≥ 50 % of the shorter one. One workout matches at most one activity.
-- State entries older than 60 days are pruned. Retry backoff is capped at 1 h.
+- State entries older than 30 days are pruned. Retry backoff is capped at 1 h.
 - Private watch FITs for testing live in gitignored `tests/data/private/`. CI tests use synthetic FITs built in code.
 
 ## Review Focus
@@ -322,7 +322,7 @@ These are the five failure cases most likely to bite. Each has a test listed in 
 - `State { strava, strava_auth_problem, activities: BTreeMap<String, ActivityState>, unmapped, last_poll, last_poll_error }`, with:
   - `load_or_recover(&Path)`
   - `save(&Path)`: atomic, via a temp file and rename
-  - `prune(now)`: removes done entries older than 60 d
+  - `prune(now)`: removes done entries older than 30 d
   - `used_workouts(except_id) -> HashSet<u64>`
 
 **Behaviour:**
