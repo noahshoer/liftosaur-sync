@@ -303,9 +303,9 @@ dependencies = [
 
 [[package]]
 name = "rustyfit"
-version = "0.10.3"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "07509579836cbc3cca701fac09d305aeab7bcd17b7274762ed0246267d1f2c8a"
+checksum = "a93b3370431e56f95306d902a4decd2201cc9b6d382e55f72243525e419cdd7f"
 dependencies = [
  "embedded-io",
 ]
